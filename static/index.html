@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Weekly To-Do List</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            glass: 'rgba(255,255,255,0.05)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  </style>
+
+  <!-- We use ESM.sh to provide bare specifier imports for React and dependencies -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.2.0",
+      "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+      "framer-motion": "https://esm.sh/framer-motion@10.16.4?deps=react@18.2.0,react-dom@18.2.0",
+      "@dnd-kit/core": "https://esm.sh/@dnd-kit/core@6.0.8?deps=react@18.2.0,react-dom@18.2.0",
+      "@dnd-kit/sortable": "https://esm.sh/@dnd-kit/sortable@7.0.2?deps=react@18.2.0,react-dom@18.2.0,@dnd-kit/core@6.0.8,@dnd-kit/utilities@3.2.1",
+      "@dnd-kit/utilities": "https://esm.sh/@dnd-kit/utilities@3.2.1?deps=react@18.2.0,react-dom@18.2.0",
+      "recharts": "https://esm.sh/recharts@2.10.3?deps=react@18.2.0,react-dom@18.2.0"
+    }
+  }
+  </script>
+  <!-- Babel Standalone to compile JSX on the fly -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="p-4 md:p-8">
+  <div id="root"></div>
+  
+  <!-- Use data-type="module" so Babel outputs an ESM script block -->
+  <script type="text/babel" data-type="module" src="/app.jsx"></script>
+</body>
+</html>
